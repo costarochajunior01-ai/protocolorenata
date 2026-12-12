@@ -1,5 +1,4 @@
-import { UserRound } from "lucide-react";
-
+import renataPhoto from "@/assets/uploads/39283.png";
 import logoMark from "@/assets/logo-mark.png.asset.json";
 
 import { cn } from "@/lib/utils";
@@ -19,24 +18,15 @@ export function LeafMark({ className }: { className?: string }) {
   );
 }
 
-/**
- * Espaço reservado para a foto real da especialista. Quando a foto chegar, trocar o conteúdo
- * por um <img> aqui: todas as telas usam este componente.
- */
-export function ExpertPortrait({ className }: { className?: string; priority?: boolean }) {
+/** Foto da especialista exibida nos espaços reservados em todas as telas. */
+export function ExpertPortrait({ className, priority }: { className?: string; priority?: boolean }) {
   return (
-    <div
-      role="img"
-      aria-label="Espaço para a foto de Renata Almeida"
-      className={cn(
-        "@container flex flex-col items-center justify-center gap-2 overflow-hidden border-2 border-dashed border-gold/70 bg-secondary text-primary",
-        className,
-      )}
-    >
-      <UserRound className="size-1/3 max-h-16 max-w-16 opacity-70" aria-hidden="true" />
-      <span className="hidden px-3 text-center text-sm font-semibold @[8rem]:block">
-        Foto da Renata
-      </span>
-    </div>
+    <img
+      src={renataPhoto}
+      alt="Renata Almeida"
+      fetchPriority={priority ? "high" : "auto"}
+      loading={priority ? "eager" : "lazy"}
+      className={cn("h-full w-full object-cover", className)}
+    />
   );
 }
