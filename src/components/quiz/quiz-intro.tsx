@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Clock, Leaf, Quote, ShieldCheck } from "lucide-react";
 
-import hero from "@/assets/hero.jpg.asset.json";
+import hero from "@/assets/uploads/39286.png";
 import stepCorpo from "@/assets/step-corpo.jpg.asset.json";
 import stepHabitos from "@/assets/step-habitos.jpg.asset.json";
 import stepMomento from "@/assets/step-momento.jpg.asset.json";
@@ -55,12 +55,12 @@ export function QuizIntro({ onStart }: { onStart: () => void }) {
         </div>
         <div className="relative">
           <img
-            src={hero.url}
-            alt="Mesa com jarra de água com limão e hortelã, chá e frutas frescas à luz da manhã"
-            width={1472}
-            height={1104}
+            src={hero}
+            alt="Banner do Protocolo Desincha com Renata Almeida"
+            width={1672}
+            height={941}
             fetchPriority="high"
-            className="aspect-4/3 w-full rounded-[2rem] object-cover shadow-lift"
+            className="aspect-video w-full rounded-[2rem] object-cover shadow-lift"
           />
           <Link
             to="/renata"
