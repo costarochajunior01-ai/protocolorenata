@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Clock, Leaf, ShieldCheck } from "lucide-react";
+import { ArrowRight, Clock, Leaf, Quote, ShieldCheck } from "lucide-react";
 
 import hero from "@/assets/hero.jpg.asset.json";
 import stepCorpo from "@/assets/step-corpo.jpg.asset.json";
@@ -8,7 +8,8 @@ import stepMomento from "@/assets/step-momento.jpg.asset.json";
 import { ExpertPortrait } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { PHASES } from "@/data/quiz";
-import { EXPERT_NAME } from "@/lib/site";
+import { TESTIMONIALS } from "@/data/renata";
+import { EXPERT_NAME, EXPERT_ROLE } from "@/lib/site";
 
 const stepImages = [
   { src: stepCorpo.url, alt: "Toalha de linho, fita métrica e lavanda sobre uma mesa clara" },
@@ -133,6 +134,54 @@ export function QuizIntro({ onStart }: { onStart: () => void }) {
             );
           })}
         </ol>
+      </section>
+
+      <section
+        aria-labelledby="expert-title"
+        className="grid items-center gap-6 rounded-[2rem] bg-secondary p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-10 sm:p-10"
+      >
+        <ExpertPortrait className="mx-auto aspect-4/5 w-full max-w-60 rounded-[1.75rem] bg-card sm:w-56" />
+        <div className="flex flex-col gap-3">
+          <p className="eyebrow">Quem conduz</p>
+          <h2 id="expert-title" className="font-display text-4xl font-semibold">
+            {EXPERT_NAME}
+          </h2>
+          <p className="text-lg leading-relaxed text-muted-foreground">{EXPERT_ROLE}.</p>
+          <Button asChild variant="soft" size="lg" className="mt-1 h-12 w-full sm:w-fit">
+            <Link to="/renata">
+              Conhecer a Renata
+              <ArrowRight />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      <section aria-labelledby="home-testimonials-title" className="flex flex-col gap-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Depoimentos</p>
+          <h2
+            id="home-testimonials-title"
+            className="mt-3 font-display text-4xl leading-tight font-semibold text-balance sm:text-5xl"
+          >
+            O que dizem as alunas
+          </h2>
+        </div>
+        <ul className="grid gap-4 md:grid-cols-3">
+          {TESTIMONIALS.map((item) => (
+            <li key={item.name}>
+              <figure className="flex h-full flex-col gap-4 rounded-[1.75rem] border border-border bg-card p-6 shadow-soft">
+                <Quote className="size-7 text-gold" aria-hidden="true" />
+                <blockquote className="flex-1 text-lg leading-relaxed text-pretty">
+                  {item.quote}
+                </blockquote>
+                <figcaption className="border-t border-border pt-4">
+                  <span className="block font-display text-2xl font-semibold">{item.name}</span>
+                  <span className="block text-sm text-muted-foreground">{item.detail}</span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="rounded-[2rem] bg-gradient-primary px-6 py-12 text-center text-primary-foreground shadow-lift sm:px-10 sm:py-16">
