@@ -1,3 +1,4 @@
+import renata from "@/assets/renata.jpg.asset.json";
 import { cn } from "@/lib/utils";
 
 export function LeafMark({ className }: { className?: string }) {
@@ -12,29 +13,23 @@ export function LeafMark({ className }: { className?: string }) {
   );
 }
 
-/** Monograma usado enquanto a foto real da especialista não é enviada. */
-export function ExpertPortrait({ className, large = false }: { className?: string; large?: boolean }) {
+/** Foto da especialista (ilustrativa até a foto real ser enviada). */
+export function ExpertPortrait({
+  className,
+  priority = false,
+}: {
+  className?: string;
+  priority?: boolean;
+}) {
   return (
-    <div
-      role="img"
-      aria-label="Monograma de Renata Almeida"
-      className={cn(
-        "relative flex items-center justify-center overflow-hidden bg-gradient-primary text-primary-foreground",
-        className,
-      )}
-    >
-      <span
-        aria-hidden="true"
-        className="absolute inset-2 rounded-[inherit] border border-gold/60"
-      />
-      <span
-        className={cn(
-          "font-display font-semibold tracking-wide italic",
-          large ? "text-8xl" : "text-2xl",
-        )}
-      >
-        RA
-      </span>
-    </div>
+    <img
+      src={renata.url}
+      alt="Renata Almeida sorrindo em uma cozinha clara"
+      width={1152}
+      height={1440}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
+      className={cn("bg-secondary object-cover object-top", className)}
+    />
   );
 }

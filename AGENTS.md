@@ -34,3 +34,4 @@ use the editor.
 - External links, expert name and prices live in `src/lib/site.ts`. Why: one place to swap values.
 - The quiz has no gamification (no XP, badges or "missão" wording). Why: owner asked to remove it.
 - UI copy is Brazilian Portuguese; images are CDN asset pointers in `src/assets/*.asset.json`.
+- Renata page content (exercises, testimonials, FAQ) lives in `src/data/renata.ts`; WhatsApp links are built in `src/lib/site.ts`. Why: copy stays editable without touching UI.

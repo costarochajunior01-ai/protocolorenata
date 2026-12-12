@@ -1,10 +1,17 @@
-import { ArrowRight, Check, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, MessageCircle, Sparkles } from "lucide-react";
 
 import protocolo from "@/assets/protocolo.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { OFFER_ITEMS } from "@/data/quiz";
 import type { Diagnosis } from "@/lib/diagnosis";
-import { CHECKOUT_URL, PRICE_FROM, PRICE_NOW, PRODUCT_NAME, WHATSAPP_URL } from "@/lib/site";
+import {
+  CHECKOUT_URL,
+  PRICE_FROM,
+  PRICE_NOW,
+  PRODUCT_NAME,
+  WHATSAPP_URL,
+  whatsappPlanUrl,
+} from "@/lib/site";
 
 export function Result({ diagnosis, onRestart }: { diagnosis: Diagnosis; onRestart: () => void }) {
   const bars = diagnosis.ranking.filter((item) => item.points > 0).slice(0, 3);
@@ -54,6 +61,30 @@ export function Result({ diagnosis, onRestart }: { diagnosis: Diagnosis; onResta
             </div>
           )}
         </div>
+      </section>
+
+      <section
+        aria-labelledby="approved-title"
+        className="flex flex-col gap-4 rounded-[2rem] border border-gold bg-card p-6 shadow-lift sm:p-8"
+      >
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
+          <span className="flex size-12 items-center justify-center rounded-full bg-gradient-primary text-primary-foreground">
+            <BadgeCheck className="size-6" aria-hidden="true" />
+          </span>
+          <h2 id="approved-title" className="font-display text-3xl leading-tight font-semibold">
+            Você está apta ao método
+          </h2>
+        </div>
+        <p className="text-lg leading-relaxed text-pretty text-muted-foreground">
+          Você passou no teste. Toque no botão para falar com a Renata e receber o seu plano
+          personalizado no WhatsApp, já com o seu perfil.
+        </p>
+        <Button asChild variant="hero" size="xl" className="h-auto min-h-14 w-full py-3 whitespace-normal">
+          <a href={whatsappPlanUrl(diagnosis.profile)} target="_blank" rel="noopener noreferrer">
+            <MessageCircle />
+            Receber meu plano no WhatsApp
+          </a>
+        </Button>
       </section>
 
       <section

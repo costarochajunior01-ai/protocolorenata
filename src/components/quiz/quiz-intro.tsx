@@ -152,7 +152,7 @@ export function QuizIntro({ onStart }: { onStart: () => void }) {
         aria-labelledby="expert-teaser-title"
         className="grid items-center gap-6 rounded-[2rem] bg-secondary p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-8 sm:p-10"
       >
-        <ExpertPortrait large className="aspect-square w-40 rounded-[1.75rem] sm:w-48" />
+        <ExpertPortrait className="aspect-square w-40 rounded-[1.75rem] sm:w-48" />
         <div className="flex flex-col gap-3">
           <p className="eyebrow">Quem conduz</p>
           <h2 id="expert-teaser-title" className="font-display text-4xl font-semibold">
