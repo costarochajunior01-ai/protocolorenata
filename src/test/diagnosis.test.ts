@@ -31,4 +31,15 @@ describe("diagnóstico", () => {
     expect(diagnosis.focuses[0]?.theme).toBe("sono");
     expect(answerAll(0)).toBeTypeOf("object");
   });
+
+  it("relatório separa pontos fortes, pontos para considerar e lista as respostas", () => {
+    // inchaco 0 = "Quase nunca" (sem pontos); sono 3 soma 3 pontos em "sono".
+    const diagnosis = buildDiagnosis({ inchaco: 0, sono: 3, motivacao: 0 });
+    expect(diagnosis.review.map((item) => item.id)).toEqual(["inchaco", "sono", "motivacao"]);
+    expect(diagnosis.strengths.map((item) => item.id)).toContain("inchaco");
+    expect(diagnosis.strengths.map((item) => item.id)).not.toContain("sono");
+    expect(diagnosis.considerations[0]?.id).toBe("sono");
+    expect(diagnosis.considerations.length).toBeLessThanOrEqual(3);
+    expect(diagnosis.goal).toBe(QUESTIONS.find((q) => q.id === "motivacao")?.options[0]?.label);
+  });
 });

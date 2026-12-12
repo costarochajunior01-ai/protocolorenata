@@ -8,7 +8,7 @@ import stepMomento from "@/assets/step-momento.jpg.asset.json";
 import { ExpertPortrait } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { PHASES } from "@/data/quiz";
-import { EXPERT_NAME, EXPERT_ROLE } from "@/lib/site";
+import { EXPERT_NAME } from "@/lib/site";
 
 const stepImages = [
   { src: stepCorpo.url, alt: "Toalha de linho, fita métrica e lavanda sobre uma mesa clara" },
@@ -24,7 +24,7 @@ const promises = [
 
 export function QuizIntro({ onStart }: { onStart: () => void }) {
   return (
-    <div className="flex flex-col gap-16 sm:gap-24">
+    <div className="flex flex-col gap-14 sm:gap-20">
       <section
         aria-labelledby="intro-title"
         className="grid items-center gap-8 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-4 motion-safe:duration-700 md:grid-cols-2 md:gap-12"
@@ -92,31 +92,24 @@ export function QuizIntro({ onStart }: { onStart: () => void }) {
         ))}
       </ul>
 
-      <section aria-labelledby="method-title" className="flex flex-col gap-10">
+      <section aria-labelledby="method-title" className="flex flex-col gap-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="eyebrow">O método</p>
+          <p className="eyebrow">O protocolo</p>
           <h2
             id="method-title"
             className="mt-3 font-display text-4xl leading-tight font-semibold text-balance sm:text-5xl"
           >
-            Três etapas para entender o seu corpo
+            Como funciona
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
-            Antes de qualquer cardápio, a Renata olha para você. O diagnóstico percorre três
-            etapas e termina com o seu perfil e os seus três focos.
-          </p>
         </div>
-
-        <ol className="relative flex flex-col gap-10 md:gap-16">
-          <span
-            aria-hidden="true"
-            className="absolute top-0 bottom-0 left-1/2 hidden w-px -translate-x-1/2 bg-linear-to-b from-transparent via-gold/60 to-transparent md:block"
-          />
+        <ol className="grid gap-4 sm:grid-cols-3">
           {PHASES.map((phase, index) => {
             const image = stepImages[index];
-            const flip = index % 2 === 1;
             return (
-              <li key={phase.title} className="grid items-center gap-5 md:grid-cols-2 md:gap-16">
+              <li
+                key={phase.title}
+                className="overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft"
+              >
                 {image && (
                   <img
                     src={image.src}
@@ -124,21 +117,15 @@ export function QuizIntro({ onStart }: { onStart: () => void }) {
                     width={1472}
                     height={1104}
                     loading="lazy"
-                    className={`aspect-4/3 w-full rounded-[1.75rem] object-cover shadow-soft ${flip ? "md:order-2" : ""}`}
+                    className="aspect-4/3 w-full object-cover"
                   />
                 )}
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center gap-4">
-                    <span className="font-display text-6xl leading-none font-semibold text-gold italic">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="h-px flex-1 bg-border" aria-hidden="true" />
-                    <span className="text-xs font-semibold tracking-[0.18em] text-muted-foreground uppercase">
-                      6 perguntas
-                    </span>
-                  </div>
-                  <h3 className="font-display text-3xl font-semibold sm:text-4xl">{phase.title}</h3>
-                  <p className="text-lg leading-relaxed text-muted-foreground">
+                <div className="flex flex-col gap-2 p-5">
+                  <span className="font-display text-3xl leading-none font-semibold text-gold italic">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="font-display text-2xl font-semibold">{phase.title}</h3>
+                  <p className="text-base leading-relaxed text-muted-foreground">
                     {phase.description}
                   </p>
                 </div>
@@ -146,26 +133,6 @@ export function QuizIntro({ onStart }: { onStart: () => void }) {
             );
           })}
         </ol>
-      </section>
-
-      <section
-        aria-labelledby="expert-teaser-title"
-        className="grid items-center gap-6 rounded-[2rem] bg-secondary p-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-8 sm:p-10"
-      >
-        <ExpertPortrait className="aspect-square w-40 rounded-[1.75rem] sm:w-48" />
-        <div className="flex flex-col gap-3">
-          <p className="eyebrow">Quem conduz</p>
-          <h2 id="expert-teaser-title" className="font-display text-4xl font-semibold">
-            {EXPERT_NAME}
-          </h2>
-          <p className="text-lg leading-relaxed text-muted-foreground">{EXPERT_ROLE}.</p>
-          <Button asChild variant="soft" size="lg" className="mt-1 h-12 w-full sm:w-fit">
-            <Link to="/renata">
-              Conhecer a Renata
-              <ArrowRight />
-            </Link>
-          </Button>
-        </div>
       </section>
 
       <section className="rounded-[2rem] bg-gradient-primary px-6 py-12 text-center text-primary-foreground shadow-lift sm:px-10 sm:py-16">
