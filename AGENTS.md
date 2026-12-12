@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Quiz content (questions, scores, profiles, offer items) lives in `src/data/quiz.ts`; scoring logic in `src/lib/diagnosis.ts` with tests in `src/test/diagnosis.test.ts`. Why: copy and rules stay editable without touching UI.
+- External links, expert name and prices live in `src/lib/site.ts`. Why: one place to swap values.
+- The quiz has no gamification (no XP, badges or "missão" wording). Why: owner asked to remove it.
+- UI copy is Brazilian Portuguese; images are CDN asset pointers in `src/assets/*.asset.json`.

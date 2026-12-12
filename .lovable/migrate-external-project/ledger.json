@@ -1,0 +1,7 @@
+[
+  {"capability":"code","source":"saved static copy of protocolodesincha.vercel.app (Next.js build)","outcome":"rebuilt as TanStack routes / and /renata with redesigned UI","status":"migrated","next_action":"none"},
+  {"capability":"quiz content and scoring","source":"js bundle","outcome":"src/data/quiz.ts + src/lib/diagnosis.ts with tests","status":"verified","next_action":"none"},
+  {"capability":"schema/records/auth","source":"none detected (answers never leave the browser)","outcome":"not applicable","status":"accepted","next_action":"none"},
+  {"capability":"expert photo","source":"/images/renata-almeida.jpg missing from archive","outcome":"monogram stand-in","status":"pending","next_action":"user uploads photo"},
+  {"capability":"external links","source":"placeholder checkout and WhatsApp URLs in source","outcome":"kept as-is in src/lib/site.ts","status":"pending","next_action":"user supplies real links"}
+]
