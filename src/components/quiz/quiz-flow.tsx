@@ -1,17 +1,40 @@
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Quote } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { ExpertPortrait } from "@/components/brand";
 import { Analyzing } from "@/components/quiz/analyzing";
 import { QuizIntro } from "@/components/quiz/quiz-intro";
 import { Result } from "@/components/quiz/result";
 import { Button } from "@/components/ui/button";
-import { PHASES, QUESTIONS, QUESTIONS_PER_PHASE, type QuizQuestion } from "@/data/quiz";
+import {
+  GOAL_QUESTION,
+  PHASES,
+  QUESTIONS,
+  QUESTIONS_PER_PHASE,
+  type QuizQuestion,
+} from "@/data/quiz";
 import { buildDiagnosis, type Answers } from "@/lib/diagnosis";
+import { EXPERT_NAME } from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+type Screen =
+  | { kind: "question"; index: number }
+  | { kind: "note"; phase: number }
+  | { kind: "goal" };
+
+/** Ordem das telas: 6 perguntas, frase da Renata, e no fim a pergunta de objetivo. */
+const SCREENS: Screen[] = [
+  ...QUESTIONS.flatMap((_, index): Screen[] =>
+    (index + 1) % QUESTIONS_PER_PHASE === 0
+      ? [{ kind: "question", index }, { kind: "note", phase: Math.floor(index / QUESTIONS_PER_PHASE) }]
+      : [{ kind: "question", index }],
+  ),
+  { kind: "goal" },
+];
 
 type Step = "intro" | "analyzing" | "result" | number;
 
-const LAST = QUESTIONS.length - 1;
+const LAST = SCREENS.length - 1;
 
 export function QuizFlow() {
   const [step, setStep] = useState<Step>("intro");
@@ -33,24 +56,47 @@ export function QuizFlow() {
 
   const showResult = useCallback(() => go("result"), [go]);
   const diagnosis = useMemo(() => buildDiagnosis(answers), [answers]);
-  const question = typeof step === "number" ? QUESTIONS[step] : undefined;
+  const screen = typeof step === "number" ? SCREENS[step] : undefined;
+  const back = () => {
+    if (typeof step === "number") go(step === 0 ? "intro" : step - 1);
+  };
+  const forward = () => {
+    if (typeof step === "number") go(step === LAST ? "analyzing" : step + 1);
+  };
+  const question =
+    screen?.kind === "question"
+      ? QUESTIONS[screen.index]
+      : screen?.kind === "goal"
+        ? GOAL_QUESTION
+        : undefined;
+  const answered =
+    screen?.kind === "question"
+      ? screen.index + 1
+      : screen?.kind === "note"
+        ? (screen.phase + 1) * QUESTIONS_PER_PHASE
+        : QUESTIONS.length;
 
   return (
     <div ref={container} tabIndex={-1} className="outline-hidden">
       {step === "intro" && <QuizIntro onStart={() => go(0)} />}
 
-      {typeof step === "number" && question && (
+      {screen && (
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-          <QuizProgress current={step} />
-          <QuestionCard
-            key={question.id}
-            question={question}
-            selected={answers[question.id]}
-            isLast={step === LAST}
-            onSelect={(index) => setAnswers((prev) => ({ ...prev, [question.id]: index }))}
-            onBack={() => go(step === 0 ? "intro" : step - 1)}
-            onContinue={() => go(step === LAST ? "analyzing" : step + 1)}
-          />
+          <QuizProgress answered={answered} isGoal={screen.kind === "goal"} />
+          {question && (
+            <QuestionCard
+              key={question.id}
+              question={question}
+              selected={answers[question.id]}
+              isLast={screen.kind === "goal"}
+              onSelect={(index) => setAnswers((prev) => ({ ...prev, [question.id]: index }))}
+              onBack={back}
+              onContinue={forward}
+            />
+          )}
+          {screen.kind === "note" && (
+            <PhaseNote key={screen.phase} phase={screen.phase} onBack={back} onContinue={forward} />
+          )}
         </div>
       )}
 
@@ -69,19 +115,19 @@ export function QuizFlow() {
   );
 }
 
-function QuizProgress({ current }: { current: number }) {
-  const phaseIndex = Math.floor(current / QUESTIONS_PER_PHASE);
+function QuizProgress({ answered, isGoal }: { answered: number; isGoal: boolean }) {
+  const phaseIndex = Math.min(Math.floor((answered - 1) / QUESTIONS_PER_PHASE), PHASES.length - 1);
   const phase = PHASES[phaseIndex];
 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-4">
         <p className="eyebrow">
-          Etapa {phaseIndex + 1} de {PHASES.length}
-          {phase ? ` · ${phase.title}` : ""}
+          {isGoal ? "Seu objetivo" : `Tópico ${phaseIndex + 1} de ${PHASES.length}`}
+          {!isGoal && phase ? ` · ${phase.title}` : ""}
         </p>
         <p className="shrink-0 text-sm text-muted-foreground">
-          Pergunta {current + 1} de {QUESTIONS.length}
+          {isGoal ? "Pergunta final" : `Pergunta ${answered} de ${QUESTIONS.length}`}
         </p>
       </div>
       <div
@@ -89,25 +135,69 @@ function QuizProgress({ current }: { current: number }) {
         aria-label="Progresso do diagnóstico"
         aria-valuemin={1}
         aria-valuemax={QUESTIONS.length}
-        aria-valuenow={current + 1}
+        aria-valuenow={answered}
         className="grid grid-cols-3 gap-2"
       >
         {PHASES.map((item, index) => {
-          const answered = Math.min(
-            Math.max(current + 1 - index * QUESTIONS_PER_PHASE, 0),
+          const done = Math.min(
+            Math.max(answered - index * QUESTIONS_PER_PHASE, 0),
             QUESTIONS_PER_PHASE,
           );
           return (
             <span key={item.title} className="h-1.5 overflow-hidden rounded-full bg-muted">
               <span
                 className="block h-full rounded-full bg-gradient-primary transition-[width] duration-500 ease-out"
-                style={{ width: `${(answered / QUESTIONS_PER_PHASE) * 100}%` }}
+                style={{ width: `${(done / QUESTIONS_PER_PHASE) * 100}%` }}
               />
             </span>
           );
         })}
       </div>
     </div>
+  );
+}
+
+function PhaseNote({
+  phase,
+  onBack,
+  onContinue,
+}: {
+  phase: number;
+  onBack: () => void;
+  onContinue: () => void;
+}) {
+  const item = PHASES[phase];
+  if (!item) return null;
+
+  return (
+    <article className="flex flex-col gap-6 rounded-[2rem] border border-border bg-card p-6 shadow-soft motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-right-4 motion-safe:duration-500 sm:p-10">
+      <p className="eyebrow">
+        Tópico {String(phase + 1).padStart(2, "0")} concluído · {item.title}
+      </p>
+      <figure className="flex flex-col gap-6">
+        <Quote className="size-8 text-gold" aria-hidden="true" />
+        <blockquote className="font-display text-3xl leading-snug font-semibold text-pretty sm:text-4xl">
+          {item.note}
+        </blockquote>
+        <figcaption className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
+          <ExpertPortrait className="size-14 shrink-0 rounded-2xl" />
+          <span className="min-w-0">
+            <span className="block truncate font-display text-xl font-semibold">{EXPERT_NAME}</span>
+            <span className="block text-sm text-muted-foreground">Criadora do método</span>
+          </span>
+        </figcaption>
+      </figure>
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <Button type="button" variant="ghost" className="h-12 text-base" onClick={onBack}>
+          <ArrowLeft />
+          Voltar
+        </Button>
+        <Button type="button" variant="hero" size="xl" onClick={onContinue}>
+          Continuar
+          <ArrowRight />
+        </Button>
+      </div>
+    </article>
   );
 }
 

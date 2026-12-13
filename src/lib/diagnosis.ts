@@ -1,23 +1,23 @@
 import {
+  FOCUSES,
+  FOCUS_ORDER,
+  GOAL_QUESTION,
   QUESTIONS,
-  THEME_ORDER,
-  THEME_PROFILES,
-  type ThemeId,
-  type ThemeProfile,
+  type Focus,
+  type FocusId,
 } from "@/data/quiz";
-
-const GOAL_QUESTION_ID = "motivacao";
+import type { WhatsappSummary } from "@/lib/site";
 
 /** Índice da opção escolhida para cada pergunta, pela id da pergunta. */
 export type Answers = Record<string, number>;
 
-export interface ThemeResult extends ThemeProfile {
-  theme: ThemeId;
-  points: number;
-  percent: number;
+export interface FocusResult extends Focus {
+  id: FocusId;
+  /** 3 = as duas condições da regra, 2 = só o sinal principal, 1 = só o hábito, 0 = nenhuma. */
+  strength: number;
 }
 
-/** Uma resposta dada, com a análise dela e quantos pontos de atenção ela soma. */
+/** Uma resposta dada, com a análise dela e quanto ela pede atenção. */
 export interface AnswerReview {
   id: string;
   number: number;
@@ -25,55 +25,57 @@ export interface AnswerReview {
   answer: string;
   insight: string;
   points: number;
+  neutral: boolean;
 }
 
 export interface Diagnosis {
-  hasSignal: boolean;
-  /** Resposta à pergunta "O que mais te move a começar agora?". */
+  /** Resposta à pergunta final de objetivo. */
   goal: string | undefined;
+  /** Frase que cita idade, fase, onde incha, momento do inchaço e maior dificuldade. */
+  summary: string | undefined;
   /** Todas as respostas, na ordem das perguntas. */
   review: AnswerReview[];
-  /** Até 3 respostas que não somam pontos de atenção. */
+  /** Até 3 respostas de hábito que não pedem atenção. */
   strengths: AnswerReview[];
-  /** Até 3 respostas que mais somam pontos de atenção. */
+  /** Até 3 respostas de hábito que mais pedem atenção. */
   considerations: AnswerReview[];
-  profile: string;
-  desire: string;
-  focuses: ThemeResult[];
-  ranking: ThemeResult[];
+  /** Sempre 3 focos. */
+  focuses: FocusResult[];
+  /** Verdadeiro quando há condição de saúde ou remédio contínuo. */
+  healthNotice: boolean;
+  whatsapp: WhatsappSummary;
 }
 
-export function rankThemes(answers: Answers): ThemeResult[] {
-  const totals = new Map<ThemeId, number>(THEME_ORDER.map((theme) => [theme, 0]));
+type Rule = (answers: Answers) => [signal: boolean, habit: boolean];
 
-  for (const question of QUESTIONS) {
-    const chosen = answers[question.id];
-    if (chosen === undefined) continue;
-    const scores = question.options[chosen]?.scores;
-    if (!scores) continue;
-    for (const theme of THEME_ORDER) {
-      const points = scores[theme];
-      if (points) totals.set(theme, (totals.get(theme) ?? 0) + points);
-    }
-  }
+const is = (answers: Answers, id: string, ...indexes: number[]) => {
+  const chosen = answers[id];
+  return chosen !== undefined && indexes.includes(chosen);
+};
 
-  const max = Math.max(...THEME_ORDER.map((theme) => totals.get(theme) ?? 0));
+/** Cada foco tem um sinal principal e um hábito que o reforça. */
+const RULES: Record<FocusId, Rule> = {
+  // Inchaço no fim do dia ou nas pernas, com pouca água ou muito sal e comida pronta.
+  retencao: (a) => [is(a, "momento", 2) || is(a, "onde", 1), is(a, "agua", 0) || is(a, "sal", 2, 3)],
+  // Barriga estufada depois das refeições, com intestino preso ou irregular.
+  intestino: (a) => [is(a, "momento", 1) || is(a, "estufada", 2, 3), is(a, "intestino", 1, 2, 3)],
+  // Fome à noite ou doce, com sono ruim.
+  noite: (a) => [is(a, "dificuldade", 0) || is(a, "doce", 2, 3), is(a, "sono", 2, 3)],
+  // Menopausa ou ciclo irregular, com cansaço ao acordar.
+  fase: (a) => [is(a, "fase", 1, 2), is(a, "cansaco", 2, 3)],
+  // Pouco movimento, com falta de constância.
+  rotina: (a) => [is(a, "movimento", 0, 1), is(a, "dificuldade", 1)],
+};
 
-  return [...THEME_ORDER]
+export function pickFocuses(answers: Answers): FocusResult[] {
+  return FOCUS_ORDER.map((id) => {
+    const [signal, habit] = RULES[id](answers);
+    return { id, ...FOCUSES[id], strength: (signal ? 2 : 0) + (habit ? 1 : 0) };
+  })
     .sort(
-      (a, b) =>
-        (totals.get(b) ?? 0) - (totals.get(a) ?? 0) ||
-        THEME_ORDER.indexOf(a) - THEME_ORDER.indexOf(b),
+      (a, b) => b.strength - a.strength || FOCUS_ORDER.indexOf(a.id) - FOCUS_ORDER.indexOf(b.id),
     )
-    .map((theme) => {
-      const points = totals.get(theme) ?? 0;
-      return {
-        theme,
-        ...THEME_PROFILES[theme],
-        points,
-        percent: max > 0 ? Math.round((points / max) * 100) : 0,
-      };
-    });
+    .slice(0, 3);
 }
 
 export function reviewAnswers(answers: Answers): AnswerReview[] {
@@ -83,40 +85,64 @@ export function reviewAnswers(answers: Answers): AnswerReview[] {
     if (chosen === undefined) return;
     const option = question.options[chosen];
     if (!option) return;
-    const points = Object.values(option.scores ?? {}).reduce((sum, value) => sum + value, 0);
     review.push({
       id: question.id,
       number: index + 1,
       prompt: question.prompt,
       answer: option.label,
       insight: option.insight,
-      points,
+      points: option.attention ?? 0,
+      neutral: question.neutral ?? false,
     });
   });
   return review;
 }
 
+function chosenOption(answers: Answers, id: string) {
+  const chosen = answers[id];
+  if (chosen === undefined) return undefined;
+  return QUESTIONS.find((question) => question.id === id)?.options[chosen];
+}
+
+function buildSummary(answers: Answers): string | undefined {
+  const part = (id: string) => chosenOption(answers, id)?.summary;
+  const idade = part("idade");
+  const fase = part("fase");
+  const onde = part("onde");
+  const momento = part("momento");
+  const dificuldade = part("dificuldade");
+  if (!idade || !fase || !onde || !momento || !dificuldade) return undefined;
+  return `Você tem ${idade}, ${fase} e sente o inchaço mais ${onde}, principalmente ${momento}. Hoje a sua maior dificuldade é ${dificuldade}.`;
+}
+
 export function buildDiagnosis(answers: Answers): Diagnosis {
-  const ranking = rankThemes(answers);
-  const top = ranking[0];
-  const hasSignal = !!top && top.points > 0;
   const review = reviewAnswers(answers);
+  const habits = review.filter((item) => !item.neutral);
+  const focuses = pickFocuses(answers);
+  const label = (id: string) => chosenOption(answers, id)?.label;
+  const goalIndex = answers[GOAL_QUESTION.id];
 
   return {
-    hasSignal,
-    goal: review.find((item) => item.id === GOAL_QUESTION_ID)?.answer,
+    goal: goalIndex === undefined ? undefined : GOAL_QUESTION.options[goalIndex]?.label,
+    summary: buildSummary(answers),
     review,
-    strengths: review.filter((item) => item.points === 0).slice(0, 3),
-    considerations: review
+    strengths: habits.filter((item) => item.points === 0).slice(0, 3),
+    considerations: habits
       .filter((item) => item.points > 0)
       .sort((a, b) => b.points - a.points || a.number - b.number)
       .slice(0, 3),
-    profile: hasSignal && top ? top.profile : "Perfil em formação",
-    desire:
-      hasSignal && top
-        ? top.desire
-        : "Responda ao diagnóstico para ver como o seu corpo responde ao plano.",
-    focuses: ranking.slice(0, 3),
-    ranking,
+    focuses,
+    healthNotice: is(answers, "saude", 1, 2, 3),
+    whatsapp: {
+      idade: label("idade"),
+      fase: label("fase"),
+      onde: label("onde"),
+      momento: label("momento"),
+      dificuldade: label("dificuldade"),
+      sono: label("sono"),
+      fomeNoite: label("doce"),
+      compromisso: label("compromisso"),
+      focos: focuses.map((focus) => focus.title),
+    },
   };
 }

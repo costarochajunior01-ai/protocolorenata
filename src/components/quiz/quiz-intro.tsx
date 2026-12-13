@@ -2,9 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Clock, Leaf, Quote, ShieldCheck } from "lucide-react";
 
 import hero from "@/assets/uploads/39286.png";
-import stepCorpo from "@/assets/step-corpo.jpg.asset.json";
-import stepHabitos from "@/assets/step-habitos.jpg.asset.json";
-import stepMomento from "@/assets/step-momento.jpg.asset.json";
+import stepCorpo from "@/assets/topico-corpo.jpg.asset.json";
+import stepHabitos from "@/assets/topico-habitos.jpg.asset.json";
+import stepMomento from "@/assets/topico-momento.jpg.asset.json";
 import { ExpertPortrait } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { PHASES } from "@/data/quiz";
@@ -12,9 +12,9 @@ import { TESTIMONIALS } from "@/data/renata";
 import { EXPERT_NAME, EXPERT_ROLE } from "@/lib/site";
 
 const stepImages = [
-  { src: stepCorpo.url, alt: "Toalha de linho, fita métrica e lavanda sobre uma mesa clara" },
-  { src: stepHabitos.url, alt: "Prato leve com folhas, frango e abóbora ao lado de um copo de água" },
-  { src: stepMomento.url, alt: "Caderno aberto, xícara de chá e óculos perto da janela" },
+  { src: stepCorpo.url, alt: "Mulher com uma fita métrica amarela em volta da cintura" },
+  { src: stepHabitos.url, alt: "Tigela de café da manhã com morangos e sementes sobre uma mesa clara" },
+  { src: stepMomento.url, alt: "Mulher tomando chá perto da janela com um livro no colo" },
 ];
 
 const promises = [
@@ -115,8 +115,8 @@ export function QuizIntro({ onStart }: { onStart: () => void }) {
                   <img
                     src={image.src}
                     alt={image.alt}
-                    width={1472}
-                    height={1104}
+                    width={1400}
+                    height={1050}
                     loading="lazy"
                     className="aspect-4/3 w-full object-cover"
                   />
