@@ -1,6 +1,6 @@
 export const EXPERT_NAME = "Renata Almeida";
 export const EXPERT_ROLE = "Especialista em emagrecimento feminino para mulheres 50+";
-export const PRODUCT_NAME = "Protocolo Desincha 7 Dias";
+export const PRODUCT_NAME = "Protocolo Seca Barriga 50+";
 
 // O link de checkout ainda é de exemplo: trocar pelo real.
 export const CHECKOUT_URL = "https://seu-checkout.com/protocolo-desincha-7-dias";
@@ -16,6 +16,7 @@ export const WHATSAPP_URL = whatsappLink(
 /** Respostas que vão na mensagem do WhatsApp. Linha sem resposta fica de fora. */
 export interface WhatsappSummary {
   nome?: string | undefined;
+  nivel?: string | undefined;
   idade: string | undefined;
   fase: string | undefined;
   onde: string | undefined;
@@ -33,6 +34,7 @@ const listFocuses = (focos: string[]) =>
 export function whatsappDiagnosisMessage(summary: WhatsappSummary) {
   const lines: [string, string | undefined][] = [
     ["Nome", summary.nome],
+    ["Nível de inchaço", summary.nivel],
     ["Idade", summary.idade],
     ["Fase", summary.fase],
     ["Onde mais incha", summary.onde],
@@ -46,7 +48,7 @@ export function whatsappDiagnosisMessage(summary: WhatsappSummary) {
   return [
     "Oi, Renata! Acabei de fazer meu diagnóstico no site.",
     ...lines.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`),
-    "Quero entender como o Protocolo Desincha pode me ajudar.",
+    `Quero meu plano do ${PRODUCT_NAME}.`,
   ].join("\n");
 }
 

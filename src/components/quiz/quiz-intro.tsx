@@ -31,17 +31,17 @@ export function QuizIntro({ onStart }: { onStart: () => void }) {
         className="grid items-center gap-8 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-4 motion-safe:duration-700 md:grid-cols-2 md:gap-12"
       >
         <div className="flex flex-col gap-6">
-          <p className="eyebrow">Diagnóstico gratuito</p>
+          <p className="eyebrow">Protocolo Seca Barriga 50+</p>
           <h1
             id="intro-title"
-            className="font-display text-5xl leading-[1.02] font-semibold text-balance sm:text-6xl"
+            className="font-display text-4xl leading-[1.05] font-semibold text-balance sm:text-5xl"
           >
-            Protocolo Desincha <em className="text-primary">7 Dias</em>
+            Desinche a barriga em <em className="text-primary">7 dias</em>, sem dieta maluca e sem
+            academia.
           </h1>
           <p className="text-lg leading-relaxed text-pretty text-muted-foreground">
-            Conduzido pela Renata, especialista em emagrecimento feminino para mulheres 50+. Um
-            caminho simples, sem dieta maluca, sem passar fome e sem academia, feito para você com
-            segurança.
+            Para mulheres 50+ que acordam inchadas, com a roupa apertando e vontade de doce à
+            noite.
           </p>
           <div className="flex flex-col gap-3">
             <Button variant="hero" size="xl" className="w-full sm:w-fit" onClick={onStart}>
@@ -49,14 +49,14 @@ export function QuizIntro({ onStart }: { onStart: () => void }) {
               <ArrowRight />
             </Button>
             <p className="text-sm text-muted-foreground">
-              Suas respostas ficam apenas na sua tela e não são salvas.
+              Diagnóstico gratuito. Vagas limitadas para análise no WhatsApp.
             </p>
           </div>
         </div>
         <div className="relative">
           <img
             src={hero}
-            alt="Banner do Protocolo Desincha com Renata Almeida"
+            alt="Banner do Protocolo Seca Barriga 50+ com Renata Almeida"
             width={1672}
             height={941}
             fetchPriority="high"
@@ -186,11 +186,11 @@ export function QuizIntro({ onStart }: { onStart: () => void }) {
 
       <section className="rounded-[2rem] bg-gradient-primary px-6 py-12 text-center text-primary-foreground shadow-lift sm:px-10 sm:py-16">
         <h2 className="mx-auto max-w-xl font-display text-4xl leading-tight font-semibold text-balance sm:text-5xl">
-          Descubra o seu perfil e por onde começar
+          Cansada de barriga inchada e roupa apertando?
         </h2>
         <p className="mx-auto mt-4 max-w-lg text-lg leading-relaxed opacity-90">
-          18 perguntas simples. No final, você vê o seu diagnóstico e os três focos que mais fazem
-          sentido para o seu momento.
+          Responda 18 perguntas e veja o seu nível de inchaço, o que está travando você e os três
+          focos do seu plano. Vagas limitadas para análise no WhatsApp.
         </p>
         <Button
           size="xl"

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { WHATSAPP_NUMBER, whatsappDiagnosisUrl, type WhatsappSummary } from "@/lib/site";
 
 const full: WhatsappSummary = {
+  nivel: "Alto",
   idade: "50 a 59",
   fase: "Já entrei na menopausa",
   onde: "Barriga",
@@ -21,6 +22,7 @@ describe("mensagem do WhatsApp", () => {
     expect(url.searchParams.get("text")).toBe(
       [
         "Oi, Renata! Acabei de fazer meu diagnóstico no site.",
+        "Nível de inchaço: Alto",
         "Idade: 50 a 59",
         "Fase: Já entrei na menopausa",
         "Onde mais incha: Barriga",
@@ -30,7 +32,7 @@ describe("mensagem do WhatsApp", () => {
         "Fome à noite: Quase toda noite",
         "Compromisso de 15 min por dia: Sim, consigo",
         "Meus 3 focos: Retenção, líquidos e sal, Noite, sono e belisco e Fase da vida e disposição",
-        "Quero entender como o Protocolo Desincha pode me ajudar.",
+        "Quero meu plano do Protocolo Seca Barriga 50+.",
       ].join("\n"),
     );
   });

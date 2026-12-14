@@ -37,9 +37,12 @@ export function Result({ diagnosis, onRestart }: { diagnosis: Diagnosis; onResta
           </p>
         )}
         <div className="grid grid-cols-2 gap-3">
-          <Stat value="7" label="dias de plano" />
-          <Stat value={String(diagnosis.focuses.length)} label="focos para você" />
+          <Stat value={diagnosis.level.label} label="nível de inchaço" />
+          <Stat value={String(diagnosis.focuses.length)} label="focos principais" />
         </div>
+        <p className="text-base leading-relaxed text-muted-foreground">
+          {diagnosis.level.description}
+        </p>
         <ol className="flex flex-col gap-4">
           {diagnosis.focuses.map((item, index) => (
             <li key={item.id} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 text-base">
@@ -66,11 +69,12 @@ export function Result({ diagnosis, onRestart }: { diagnosis: Diagnosis; onResta
         <Button asChild variant="hero" size="xl" className="h-auto min-h-14 w-full py-3 whitespace-normal">
           <a href={whatsappDiagnosisUrl(diagnosis.whatsapp)} target="_blank" rel="noopener noreferrer">
             <MessageCircle />
-            Falar com a Renata no WhatsApp
+            Quero meu plano no WhatsApp
           </a>
         </Button>
         <p className="text-sm leading-relaxed text-muted-foreground">
-          A mensagem já vai com as suas respostas e os seus 3 focos. É só enviar.
+          Vagas limitadas para análise no WhatsApp. A mensagem já vai com o seu resultado, é só
+          enviar.
         </p>
       </ReportCard>
 
@@ -81,7 +85,7 @@ export function Result({ diagnosis, onRestart }: { diagnosis: Diagnosis; onResta
       )}
 
       {diagnosis.considerations.length > 0 && (
-        <ReportCard title="Pontos para considerar">
+        <ReportCard title="O que está travando você">
           <PointList items={diagnosis.considerations} />
         </ReportCard>
       )}

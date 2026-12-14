@@ -1,8 +1,10 @@
 import {
+  BLOAT_LEVELS,
   FOCUSES,
   FOCUS_ORDER,
   GOAL_QUESTION,
   QUESTIONS,
+  type BloatLevel,
   type Focus,
   type FocusId,
 } from "@/data/quiz";
@@ -39,6 +41,8 @@ export interface Diagnosis {
   strengths: AnswerReview[];
   /** Até 3 respostas de hábito que mais pedem atenção. */
   considerations: AnswerReview[];
+  /** Nível de inchaço, pela soma de atenção das respostas de hábito. */
+  level: BloatLevel;
   /** Sempre 3 focos. */
   focuses: FocusResult[];
   /** Verdadeiro quando há condição de saúde ou remédio contínuo. */
@@ -98,6 +102,17 @@ export function reviewAnswers(answers: Answers): AnswerReview[] {
   return review;
 }
 
+/** Menos de 1/3 dos pontos possíveis = Leve, menos de 2/3 = Moderado, o resto = Alto. */
+export function bloatLevel(answers: Answers): BloatLevel {
+  const max = QUESTIONS.reduce(
+    (sum, question) => sum + Math.max(0, ...question.options.map((option) => option.attention ?? 0)),
+    0,
+  );
+  const points = reviewAnswers(answers).reduce((sum, item) => sum + item.points, 0);
+  const ratio = max === 0 ? 0 : points / max;
+  return BLOAT_LEVELS[ratio < 1 / 3 ? 0 : ratio < 2 / 3 ? 1 : 2];
+}
+
 function chosenOption(answers: Answers, id: string) {
   const chosen = answers[id];
   if (chosen === undefined) return undefined;
@@ -131,9 +146,11 @@ export function buildDiagnosis(answers: Answers): Diagnosis {
       .filter((item) => item.points > 0)
       .sort((a, b) => b.points - a.points || a.number - b.number)
       .slice(0, 3),
+    level: bloatLevel(answers),
     focuses,
     healthNotice: is(answers, "saude", 1, 2, 3),
     whatsapp: {
+      nivel: bloatLevel(answers).label,
       idade: label("idade"),
       fase: label("fase"),
       onde: label("onde"),

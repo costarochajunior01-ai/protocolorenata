@@ -22,7 +22,7 @@ import { Button } from "@/components/ui/button";
 import { EXERCISES, FAQ, TESTIMONIALS } from "@/data/renata";
 import { EXPERT_NAME, EXPERT_ROLE } from "@/lib/site";
 
-const title = "Renata Almeida | Criadora do Protocolo Desincha 7 Dias";
+const title = "Renata Almeida | Criadora do Protocolo Seca Barriga 50+";
 const description =
   "Conheça Renata Almeida, criadora do método para mulheres 50+. Faça o teste, veja se você está apta e receba o seu plano personalizado no WhatsApp.";
 
@@ -119,9 +119,9 @@ function RenataPage() {
           </h1>
           <p className="font-display text-2xl leading-snug text-primary italic">{EXPERT_ROLE}</p>
           <p className="text-lg leading-relaxed text-pretty text-muted-foreground">
-            Renata criou um caminho simples para desinchar e emagrecer com leveza depois dos 50:
-            sem dieta maluca, sem passar fome e sem academia. Antes de começar, ela quer saber se
-            o método é para você.
+            Barriga inchada, roupa apertando, menopausa e vergonha de foto: Renata criou um
+            caminho simples para mulheres 50+ lidarem com isso sem dieta maluca, sem passar fome
+            e sem academia. Antes de começar, ela quer saber se o método é para você.
           </p>
           <div className="flex flex-col gap-2">
             <TestButton />

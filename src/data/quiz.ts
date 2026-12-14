@@ -28,18 +28,18 @@ export interface Phase {
 export const PHASES: Phase[] = [
   {
     title: "Mapa do corpo",
-    description: "Idade, fase da vida, onde e quando o inchaço aparece",
-    note: "Obrigada. Já consigo ver onde o inchaço aparece e em que momento do dia ele pesa mais. Agora quero entender sua rotina.",
+    description: "Onde a barriga incha, quando pesa mais e como a roupa está fechando",
+    note: "Já vi onde a barriga incha e em que hora do dia a roupa aperta. Agora quero ver o que na sua rotina está segurando esse inchaço.",
   },
   {
     title: "Seus hábitos",
-    description: "Café da manhã, água, sal, intestino e movimento do dia a dia",
-    note: "Sua rotina já me mostra alguns pontos que costumam travar o desinchaço. Falta só entender seu momento e o que você consegue manter.",
+    description: "Água, sal, doce à noite, intestino preso, sono e falta de movimento",
+    note: "Sua rotina já mostra o que costuma travar a barriga. Falta entender o quanto isso pesa em você e o que dá para manter.",
   },
   {
     title: "Seu momento",
-    description: "Sono, disposição, saúde e o que você consegue manter",
-    note: "Agora conheço o seu sono, a sua maior dificuldade e o tempo que cabe no seu dia. Falta só uma pergunta para fechar o seu diagnóstico.",
+    description: "Cansaço, vergonha de foto, o que já tentou e o que consegue manter",
+    note: "Agora sei o que mais te derruba e quanto tempo cabe no seu dia. Falta só uma pergunta para fechar o seu diagnóstico.",
   },
 ];
 
@@ -49,7 +49,7 @@ export const QUESTIONS: QuizQuestion[] = [
   // Tópico 01, Mapa do corpo
   {
     id: "idade",
-    prompt: "Qual é a sua faixa de idade?",
+    prompt: "Quantos anos você tem hoje?",
     neutral: true,
     options: [
       {
@@ -76,7 +76,7 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "fase",
-    prompt: "Em que fase você está hoje?",
+    prompt: "A menopausa já chegou para você?",
     neutral: true,
     options: [
       {
@@ -103,7 +103,7 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "onde",
-    prompt: "Onde você sente o inchaço com mais frequência?",
+    prompt: "Onde o inchaço mais te incomoda?",
     neutral: true,
     options: [
       {
@@ -130,7 +130,7 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "momento",
-    prompt: "Em que momento do dia o inchaço mais aparece?",
+    prompt: "Em que hora do dia você se sente mais inchada?",
     neutral: true,
     options: [
       {
@@ -157,11 +157,11 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "roupas",
-    prompt: "Como suas roupas estão vestindo nas últimas semanas?",
+    prompt: "Sua roupa fecha igual antes?",
     options: [
-      { label: "Normal", insight: "Bom sinal: o seu corpo está estável nas últimas semanas." },
+      { label: "Fecha normal", insight: "Bom sinal: o seu corpo está estável nas últimas semanas." },
       {
-        label: "Apertam no fim do dia",
+        label: "Aperta no fim do dia",
         attention: 1,
         insight: "Roupa que aperta só no fim do dia costuma ser sinal de retenção ao longo do dia.",
       },
@@ -171,15 +171,15 @@ export const QUESTIONS: QuizQuestion[] = [
         insight: "Trocar de numeração incomoda, e é um bom motivo para organizar a rotina.",
       },
       {
-        label: "Evito roupas justas",
+        label: "Escondo a barriga com roupa larga",
         attention: 2,
-        insight: "Evitar roupa justa mostra o quanto o inchaço está pesando no seu dia a dia.",
+        insight: "Esconder a barriga na roupa mostra o quanto o inchaço está pesando no seu dia a dia.",
       },
     ],
   },
   {
     id: "estufada",
-    prompt: "Com que frequência você sente a barriga estufada, mesmo comendo pouco?",
+    prompt: "Sua barriga estufa mesmo quando você come pouco?",
     options: [
       { label: "Quase nunca", insight: "Ótimo: a sua digestão parece lidar bem com as refeições." },
       {
@@ -202,32 +202,8 @@ export const QUESTIONS: QuizQuestion[] = [
 
   // Tópico 02, Seus hábitos
   {
-    id: "cafe",
-    prompt: "Como costuma ser seu café da manhã?",
-    options: [
-      {
-        label: "Não tomo café da manhã",
-        attention: 2,
-        insight: "Sem café da manhã, a fome costuma se acumular para o fim do dia.",
-      },
-      {
-        label: "Café e pão",
-        attention: 1,
-        insight: "Café e pão sustentam pouco. Um ajuste simples aqui já muda a sua manhã.",
-      },
-      {
-        label: "Algo leve, fruta ou iogurte",
-        insight: "Um café da manhã leve é uma boa base para o resto do dia.",
-      },
-      {
-        label: "Refeição completa com proteína",
-        insight: "Proteína de manhã ajuda a manter a fome mais calma ao longo do dia.",
-      },
-    ],
-  },
-  {
     id: "agua",
-    prompt: "Quantos copos de água você bebe por dia, em média?",
+    prompt: "Quantos copos de água você bebe de verdade por dia?",
     options: [
       {
         label: "Menos de 4",
@@ -245,7 +221,7 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "sal",
-    prompt: "Como é seu consumo de sal e comida pronta ou de restaurante?",
+    prompt: "Quantas vezes na semana você come comida pronta, salgada ou de restaurante?",
     options: [
       { label: "Raramente", insight: "Pouca comida pronta na rotina é um ponto a seu favor." },
       {
@@ -267,7 +243,7 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "doce",
-    prompt: "Você sente vontade de doce ou beliscar depois do jantar?",
+    prompt: "O doce à noite te vence?",
     options: [
       { label: "Quase nunca", insight: "A sua noite é tranquila com a comida, um ponto a seu favor." },
       {
@@ -289,7 +265,7 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "intestino",
-    prompt: "Como está seu intestino na maioria dos dias?",
+    prompt: "Seu intestino funciona ou vive travando?",
     options: [
       { label: "Funciona bem", insight: "Intestino em dia ajuda muito na sensação de leveza." },
       {
@@ -311,7 +287,7 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "movimento",
-    prompt: "Quanto você se movimenta no dia a dia?",
+    prompt: "Você se mexe no dia a dia ou passa o dia parada?",
     options: [
       {
         label: "Quase nada",
@@ -327,11 +303,9 @@ export const QUESTIONS: QuizQuestion[] = [
       { label: "Faço exercício regular", insight: "Ótima rotina de movimento. O plano soma com ela." },
     ],
   },
-
-  // Tópico 03, Seu momento
   {
     id: "sono",
-    prompt: "Como tem sido seu sono?",
+    prompt: "Você dorme de verdade ou passa a noite acordando?",
     options: [
       { label: "Durmo bem", insight: "Dormir bem ajuda na fome e na disposição do dia seguinte." },
       {
@@ -351,9 +325,11 @@ export const QUESTIONS: QuizQuestion[] = [
       },
     ],
   },
+
+  // Tópico 03, Seu momento
   {
     id: "cansaco",
-    prompt: "Você acorda cansada mesmo depois de dormir?",
+    prompt: "Você já acorda cansada, sem energia para cuidar de você?",
     options: [
       { label: "Quase nunca", insight: "Acordar disposta facilita seguir qualquer plano." },
       {
@@ -370,6 +346,28 @@ export const QUESTIONS: QuizQuestion[] = [
         label: "Todos os dias",
         attention: 3,
         insight: "Com esse cansaço, o plano precisa ser bem simples para caber no seu dia.",
+      },
+    ],
+  },
+  {
+    id: "foto",
+    prompt: "Você evita foto por causa da barriga?",
+    options: [
+      { label: "Não, tiro foto tranquila", insight: "Bom sinal: a barriga ainda não tirou você das fotos." },
+      {
+        label: "Às vezes me escondo atrás de alguém",
+        attention: 1,
+        insight: "Se esconder na foto já mostra que a barriga está incomodando.",
+      },
+      {
+        label: "Só tiro foto do rosto",
+        attention: 2,
+        insight: "Fugir da foto de corpo inteiro cansa. Isso entra no seu plano.",
+      },
+      {
+        label: "Fujo de foto e de espelho",
+        attention: 3,
+        insight: "Fugir da foto e do espelho pesa todo dia. É hora de cuidar disso.",
       },
     ],
   },
@@ -395,27 +393,27 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "tentativas",
-    prompt: "O que você já tentou para desinchar ou emagrecer?",
+    prompt: "Você já tentou de tudo e voltou ao mesmo peso?",
     neutral: true,
     options: [
-      { label: "Nada ainda", insight: "Você começa sem o peso de tentativas anteriores." },
+      { label: "Ainda não tentei nada", insight: "Você começa sem o peso de tentativas anteriores." },
       {
-        label: "Dietas por conta própria",
+        label: "Sim, dietas por conta própria",
         insight: "Dieta por conta própria costuma ser difícil de manter por muito tempo.",
       },
       {
-        label: "Remédio ou chá milagroso",
+        label: "Sim, remédio ou chá milagroso",
         insight: "Atalhos cansam. Aqui o caminho é de hábitos, sem fórmula milagrosa.",
       },
       {
-        label: "Acompanhamento profissional",
+        label: "Sim, até com acompanhamento profissional",
         insight: "Você já tem uma boa referência. O plano de hábitos soma com esse cuidado.",
       },
     ],
   },
   {
     id: "dificuldade",
-    prompt: "Qual é hoje a sua maior dificuldade?",
+    prompt: "O que mais te derruba hoje?",
     neutral: true,
     options: [
       {
@@ -442,7 +440,7 @@ export const QUESTIONS: QuizQuestion[] = [
   },
   {
     id: "compromisso",
-    prompt: "Você consegue separar 15 minutos por dia para seguir um plano simples por 7 dias?",
+    prompt: "Você se compromete com 15 minutos por dia, durante 7 dias, para mudar isso?",
     options: [
       { label: "Sim, consigo", insight: "Quinze minutos por dia é o que o plano pede." },
       {
@@ -466,7 +464,7 @@ export const QUESTIONS: QuizQuestion[] = [
 /** Pergunta final de objetivo: aparece antes do diagnóstico e não conta nas 18. */
 export const GOAL_QUESTION: QuizQuestion = {
   id: "objetivo",
-  prompt: "Se você pudesse melhorar uma coisa nas próximas semanas, qual seria?",
+  prompt: "O que você mais quer de volta?",
   neutral: true,
   options: [
     {
@@ -487,6 +485,27 @@ export const GOAL_QUESTION: QuizQuestion = {
     },
   ],
 };
+
+export interface BloatLevel {
+  label: string;
+  description: string;
+}
+
+/** Níveis de inchaço, do mais leve ao mais alto. */
+export const BLOAT_LEVELS: [BloatLevel, BloatLevel, BloatLevel] = [
+  {
+    label: "Leve",
+    description: "O inchaço aparece, mas ainda não tomou conta da sua rotina. É a melhor hora para agir.",
+  },
+  {
+    label: "Moderado",
+    description: "O inchaço já pesa na roupa e na disposição em boa parte da semana.",
+  },
+  {
+    label: "Alto",
+    description: "O inchaço está presente quase todo dia e já mexe com a roupa, o sono e a sua vontade de aparecer.",
+  },
+];
 
 export type FocusId = "retencao" | "intestino" | "noite" | "fase" | "rotina";
 

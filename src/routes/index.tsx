@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { QuizFlow } from "@/components/quiz/quiz-flow";
 
-const title = "Protocolo Desincha 7 Dias | Renata Almeida";
+const title = "Protocolo Seca Barriga 50+ | Renata Almeida";
 const description =
-  "Descubra o seu perfil e o caminho para desinchar e emagrecer com leveza. Diagnóstico gratuito com a especialista Renata Almeida.";
+  "Para mulheres 50+ que acordam inchadas, com a roupa apertando e vontade de doce à noite. Faça o diagnóstico gratuito com Renata Almeida.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

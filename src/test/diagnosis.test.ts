@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { GOAL_QUESTION, HEALTH_NOTICE, QUESTIONS } from "@/data/quiz";
-import { buildDiagnosis, pickFocuses } from "@/lib/diagnosis";
+import { bloatLevel, buildDiagnosis, pickFocuses } from "@/lib/diagnosis";
 
 const ids = (answers: Record<string, number>) => pickFocuses(answers).map((focus) => focus.id);
 
@@ -72,6 +72,15 @@ describe("diagnóstico", () => {
     expect(diagnosis.strengths.map((item) => item.id)).toEqual(["agua"]);
     expect(diagnosis.considerations.map((item) => item.id)).toEqual(["sono"]);
     expect(diagnosis.goal).toBe("Ter mais disposição");
+  });
+
+  it("o nível de inchaço vai de Leve a Alto conforme as respostas", () => {
+    expect(bloatLevel({}).label).toBe("Leve");
+    expect(bloatLevel({ roupas: 3, estufada: 3, agua: 0, sal: 3, doce: 3 }).label).toBe("Moderado");
+    expect(
+      bloatLevel({ roupas: 3, estufada: 3, agua: 0, sal: 3, doce: 3, intestino: 1, movimento: 0, sono: 3, cansaco: 3, foto: 3 }).label,
+    ).toBe("Alto");
+    expect(buildDiagnosis({ estufada: 3 }).whatsapp.nivel).toBe("Leve");
   });
 
   it("monta os dados da mensagem do WhatsApp com as respostas e os 3 focos", () => {

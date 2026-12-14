@@ -10,7 +10,7 @@ export function SiteHeader() {
           <LeafMark className="shrink-0" />
           <span className="min-w-0">
             <span className="block truncate font-display text-xl leading-none font-semibold">
-              Protocolo Desincha
+              Protocolo Seca Barriga 50+
             </span>
             <span className="block truncate text-xs tracking-[0.18em] text-muted-foreground uppercase">
               por Renata Almeida
